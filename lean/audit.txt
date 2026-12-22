@@ -1,0 +1,133 @@
+@frankl_two_comparable : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      (∀ (i : α) (A B C : Finset α),
+          UnionClosed.Irreducible F A →
+            UnionClosed.Irreducible F B →
+              UnionClosed.Irreducible F C → i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B) →
+        ∃ i, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+@frankl_two_comparable_local : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      (∀ (b : Finset α),
+          MinimalMember F b →
+            ∀ i ∈ b,
+              ∀ (A B C : Finset α),
+                UnionClosed.Irreducible F A →
+                  UnionClosed.Irreducible F B →
+                    UnionClosed.Irreducible F C →
+                      i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B) →
+        ∃ b, MinimalMember F b ∧ ∃ i ∈ b, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+@frankl_two_comparable_weighted : ∀ {α : Type u_1} [inst : DecidableEq α] (F : Finset (Finset α)) (p : Finset α → ℝ),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      (∀ (b : Finset α),
+          MinimalMember F b →
+            ∀ i ∈ b,
+              ∀ (A B C : Finset α),
+                UnionClosed.Irreducible F A →
+                  UnionClosed.Irreducible F B →
+                    UnionClosed.Irreducible F C →
+                      i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B) →
+        (∀ A ∈ F, 0 ≤ p A) →
+          (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → p A ≤ p B) →
+            ∃ b, MinimalMember F b ∧ ∃ i ∈ b, ∑ A ∈ F, p A ≤ 2 * ∑ A ∈ F with i ∈ A, p A
+@width_two : ∀ {α : Type u_1} [inst : DecidableEq α] (F 𝒢 : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      𝒢 ⊆ F →
+        (∀ A ∈ F, ∃ S ⊆ 𝒢, A = S.biUnion id) →
+          (∀ (i : α),
+              ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, ∀ C ∈ 𝒢, i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B) →
+            ∃ i, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+@width_two_local : ∀ {α : Type u_1} [inst : DecidableEq α] (F 𝒢 : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      𝒢 ⊆ F →
+        (∀ A ∈ F, ∃ S ⊆ 𝒢, A = S.biUnion id) →
+          (∀ b ∈ minimalGenerators 𝒢,
+              ∀ i ∈ b,
+                ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, ∀ C ∈ 𝒢, i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B) →
+            ∃ b ∈ minimalGenerators 𝒢, ∃ i ∈ b, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+@average : ∀ {α : Type u_1} [inst : DecidableEq α] (F 𝒢 : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    𝒢 ⊆ F →
+      (∀ A ∈ F, ∃ S ⊆ 𝒢, A = S.biUnion id) →
+        (∀ b ∈ minimalGenerators 𝒢,
+            ∀ i ∈ b, ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, ∀ C ∈ 𝒢, i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B) →
+          ∀ (x y : Finset α → α),
+            (∀ b ∈ minimalGenerators 𝒢, x b ∈ b ∧ y b ∈ b ∧ ∃ A ∈ 𝒢, ¬(x b ∈ A ↔ y b ∈ A)) →
+              ∀ 𝒰 ⊆ F,
+                (∀ A ∈ 𝒰, ∀ B ∈ F, A ⊆ B → B ∈ 𝒰) →
+                  (minimalGenerators 𝒢).card * 𝒰.card ≤
+                    ∑ b ∈ minimalGenerators 𝒢, ({A ∈ 𝒰 | x b ∈ A}.card + {A ∈ 𝒰 | y b ∈ A}.card)
+def UnionClosed.Irreducible.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset α → Prop :=
+fun {α} [DecidableEq α] F A => A ∈ F ∧ A ≠ ∅ ∧ {B ∈ F | B ⊂ A}.biUnion id ≠ A
+def UnionClosed.MinimalMember.{u_1} : {α : Type u_1} → Finset (Finset α) → Finset α → Prop :=
+fun {α} F b => b ∈ F ∧ b ≠ ∅ ∧ ∀ A ∈ F, A ≠ ∅ → A ⊆ b → A = b
+def UnionClosed.TwoComparableAt.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → α → Prop :=
+fun {α} [DecidableEq α] F i =>
+  ∀ (A B C : Finset α),
+    UnionClosed.Irreducible F A →
+      UnionClosed.Irreducible F B →
+        UnionClosed.Irreducible F C → i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B
+def UnionClosed.Headline : Prop :=
+∀ (α : Type) [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) → (∀ (i : α), TwoComparableAt F i) → ∃ i, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+def UnionClosed.LocalHeadline : Prop :=
+∀ (α : Type) [inst : DecidableEq α] (F : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      (∀ (b : Finset α), MinimalMember F b → ∀ i ∈ b, TwoComparableAt F i) →
+        ∃ b, MinimalMember F b ∧ ∃ i ∈ b, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+def UnionClosed.WeightedHeadline : Prop :=
+∀ (α : Type) [inst : DecidableEq α] (F : Finset (Finset α)) (p : Finset α → ℝ),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      (∀ (b : Finset α), MinimalMember F b → ∀ i ∈ b, TwoComparableAt F i) →
+        (∀ A ∈ F, 0 ≤ p A) →
+          (∀ A ∈ F, ∀ B ∈ F, A ⊆ B → p A ≤ p B) →
+            ∃ b, MinimalMember F b ∧ ∃ i ∈ b, ∑ A ∈ F, p A ≤ 2 * ∑ A ∈ F with i ∈ A, p A
+def UnionClosed.WidthTwoAt.{u_1} : {α : Type u_1} → Finset (Finset α) → α → Prop :=
+fun {α} 𝒢 i => ∀ A ∈ 𝒢, ∀ B ∈ 𝒢, ∀ C ∈ 𝒢, i ∈ A → i ∈ B → i ∈ C → A ⊆ B ∨ B ⊆ A ∨ A ⊆ C ∨ C ⊆ A ∨ B ⊆ C ∨ C ⊆ B
+def UnionClosed.minimalGenerators.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Finset (Finset α) :=
+fun {α} [DecidableEq α] 𝒢 => {b ∈ 𝒢 | b ≠ ∅ ∧ ∀ A ∈ 𝒢, A ≠ ∅ → A ⊆ b → A = b}
+def UnionClosed.PlainForm : Prop :=
+∀ (α : Type) [inst : DecidableEq α] (F 𝒢 : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      𝒢 ⊆ F →
+        (∀ A ∈ F, ∃ S ⊆ 𝒢, A = S.biUnion id) → (∀ (i : α), WidthTwoAt 𝒢 i) → ∃ i, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+def UnionClosed.LocalForm : Prop :=
+∀ (α : Type) [inst : DecidableEq α] (F 𝒢 : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    (∃ A ∈ F, A ≠ ∅) →
+      𝒢 ⊆ F →
+        (∀ A ∈ F, ∃ S ⊆ 𝒢, A = S.biUnion id) →
+          (∀ b ∈ minimalGenerators 𝒢, ∀ i ∈ b, WidthTwoAt 𝒢 i) →
+            ∃ b ∈ minimalGenerators 𝒢, ∃ i ∈ b, F.card ≤ 2 * {A ∈ F | i ∈ A}.card
+def UnionClosed.AverageForm : Prop :=
+∀ (α : Type) [inst : DecidableEq α] (F 𝒢 : Finset (Finset α)),
+  (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    𝒢 ⊆ F →
+      (∀ A ∈ F, ∃ S ⊆ 𝒢, A = S.biUnion id) →
+        (∀ b ∈ minimalGenerators 𝒢, ∀ i ∈ b, WidthTwoAt 𝒢 i) →
+          ∀ (x y : Finset α → α),
+            (∀ b ∈ minimalGenerators 𝒢, x b ∈ b ∧ y b ∈ b ∧ ∃ A ∈ 𝒢, ¬(x b ∈ A ↔ y b ∈ A)) →
+              ∀ 𝒰 ⊆ F,
+                (∀ A ∈ 𝒰, ∀ B ∈ F, A ⊆ B → B ∈ 𝒰) →
+                  (minimalGenerators 𝒢).card * 𝒰.card ≤
+                    ∑ b ∈ minimalGenerators 𝒢, ({A ∈ 𝒰 | x b ∈ A}.card + {A ∈ 𝒰 | y b ∈ A}.card)
+UnionClosed.headline : Headline
+UnionClosed.localHeadline : LocalHeadline
+UnionClosed.weightedHeadline : WeightedHeadline
+UnionClosed.plainForm : PlainForm
+UnionClosed.localForm : LocalForm
+UnionClosed.averageForm : AverageForm
+'UnionClosed.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosed.localHeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosed.weightedHeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosed.plainForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosed.localForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnionClosed.averageForm' depends on axioms: [propext, Classical.choice, Quot.sound]
