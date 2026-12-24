@@ -10,7 +10,7 @@ It is enough to assume this for the points of the minimal nonempty members, and 
 
 This unites two known cases: at most two irreducible members through each point (Knill 1994), and all irreducible members on two chains in total, which follows from the theorem for lattices of breadth two (Joshi and Waphare 2019; Abdollahi, Woodroofe and Zaimi 2017). It does not contain all lattices of breadth two. It also does not contain the case of at most three irreducible members through each point, which [Mira](https://github.com/Mira-Cult/math/blob/e0f9cb2e/notes/combinatorics/union-closed-families/manuscripts/three-generators.md) treats.
 
-The result also holds with weights: under every probability law on the family that is increasing under inclusion, some point lies in the random member with probability at least one half.
+The result also holds with weights: under every probability law on the family that is increasing under inclusion, some point lies in the random member with probability at least one half. For all families together, this weighted form is equivalent to Frankl's conjecture ([Estereg](https://github.com/Estereg/math-results/tree/main/frankl-lean), November 2026, with a Lean proof that we have not checked). That is a statement about all families at once, so it does not by itself give the weighted form under the condition used here.
 
 **Formal proof.** Lean checks both theorems and the corollary with weights completely.
 
